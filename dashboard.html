@@ -1,0 +1,62 @@
+<<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta http-equiv="refresh" content="10">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudCore-Web: Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h2 class="mb-0">CloudCore-Web: Dashboard</h2>
+                </div> 
+
+<div class="card-body border-bottom bg-light">
+    <div class="row g-3">
+    <div class="col-md-3">
+        <input type="text" name="id" class="form-control" placeholder="ID (ej: SER-002)" required>
+    </div>
+    <div class="col-md-6">
+        <input type="text" name="nombre" class="form-control" placeholder="Nombre del Activo" required>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-success w-100">✔️ Guardar</button>
+    </div>
+</div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-success w-100">✔️ Guardar</button>
+        </div>
+    </form>
+</div>
+
+<div class="card-body">
+    <table class="table ...">
+                <p class="mb-0">Monitoreo de Infraestructura Tecnológica</p>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover mt-3">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre del Servidor</th>
+                            <th>Estado Actual</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+    {% for s in lista %}
+    <tr>
+        <td><strong>{{ s.id }}</strong></td>
+        <td>{{ s.nombre }}</td>
+        <td>
+            {% if s.estado == "En línea" %}
+                <span class="badge bg-success">● En línea</span>
+            {% else %}
+                <span class="badge bg-danger">● Caído</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
